@@ -4,7 +4,7 @@ export function answerQuestion(question) {
  const q = question.toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
  const matches = re => re.test(q);
  const selected = projects.filter(p => q.includes(p.name.toLowerCase()) || q.split(" ").includes(p.id) || (p.id === "doculens" && matches(/passport|ocr|scanner|document extraction/)) || (p.id === "rag" && matches(/\b(rag|retrieval)\b/)));
- if (selected.length) return selected.map(p=>`${p.name} — ${p.kind}. ${p.summary}\n\n${p.points.join(". ")}.\n\nBuilt with: ${p.stack.join(", ")}.`).join("\n\n");
+ if (selected.length) return selected.map(p=>`${p.name} — ${p.kind}. ${p.summary}\n\n${p.points.join(". ")}.\n\nBuilt with: ${p.stack.join(", ")}.${p.live ? `\nLive demo: ${p.live}` : ""}${p.repo ? `\nGitHub: ${p.repo}` : ""}`).join("\n\n");
  const answers=[];
  if(matches(/certificat|certified|courses/)) answers.push(path[2].text);
  if(matches(/\bai tools?\b|claude|chatgpt|copilot|cursor|\bllms?\b|ai assisted|prompt engineering/)) return (`He is familiar with modern AI tools: ${skillGroups.find(g => g.id === "aitools").items.join(", ")}. He has also integrated the Gemini API (CryptoPrompt) and the OpenAI API (RAG Assistant) into his own projects.`);
