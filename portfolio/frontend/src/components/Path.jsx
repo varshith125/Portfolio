@@ -10,7 +10,7 @@ export default function Path() {
   return (
     <section className="path" id="path">
       <div className="wrap path__grid">
-        <h2 className="title">How I got here</h2>
+        <h2 className="title">Experience &amp; education</h2>
 
         <div className="path__track" ref={list}>
           <motion.span className="path__line" style={{ scaleY: grow }} aria-hidden="true" />

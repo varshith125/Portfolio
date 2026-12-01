@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 const links = [
-  { id: "work", label: "Work" },
+  { id: "work", label: "Projects" },
   { id: "skills", label: "Skills" },
-  { id: "path", label: "About" },
+  { id: "path", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
 

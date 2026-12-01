@@ -7,7 +7,19 @@ export function answerQuestion(question) {
  if (selected.length) return selected.map(p=>`${p.name} — ${p.kind}. ${p.summary}\n\n${p.points.join(". ")}.\n\nBuilt with: ${p.stack.join(", ")}.`).join("\n\n");
  const answers=[];
  if(matches(/certificat|certified|courses/)) answers.push(path[2].text);
- if(matches(/testing|tests|debugging/)) answers.push("His resume includes unit, functional, and regression testing in CryptoPrompt and FinTrack, including authentication, API workflows, dashboard components, and checks after updates.");
+ if(matches(/\bai tools?\b|claude|chatgpt|copilot|cursor|\bllms?\b|ai assisted|prompt engineering/)) return (`He is familiar with modern AI tools: ${skillGroups.find(g => g.id === "aitools").items.join(", ")}. He has also integrated the Gemini API (CryptoPrompt) and the OpenAI API (RAG Assistant) into his own projects.`);
+ if(matches(/testing|tests|debugging|pytest|vitest/)) answers.push("DocuLens has 752 unit tests and 23 functional tests passing, and CryptoPrompt's workflows were validated through unit, functional and regression testing. His tools include pytest and Vitest.");
+ // Any skill named in the question, e.g. "Does he know Java?" or "Has he used React?"
+ const padded = ` ${q} `;
+ const normalise = s => s.toLowerCase().replace(/\([^)]*\)/g, "").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+ const known = skillGroups.flatMap(g => g.items.map(item => ({ item, group: g.label }))).filter(({ item }) => {
+  const name = normalise(item);
+  return [name, name.replace(/ js$/, "")].some(n => n && padded.includes(` ${n} `));
+ });
+ if(known.length) {
+  const list = known.map(k => k.item + " (" + k.group + ")").join(", ");
+  answers.push(`Yes — ${list} ${known.length > 1 ? "are" : "is"} part of his skill set.`);
+ }
  if(matches(/\b(projects?|built|build|made|portfolio)\b/)) answers.push(`His projects include ${projects.map(p=>p.name).join(", ")}. Ask about a project by name for its purpose, implementation, and technologies.`);
  if(matches(/\b(skills?|stack|technologies|technology|languages?|tools|python|react|backend|frontend)\b/)) answers.push(skillGroups.map(g=>`${g.label}: ${g.items.join(", ")}.`).join("\n"));
  if(matches(/relocat|location|where|based|hyderabad|city/)) answers.push(`Varshith is based in ${profile.location}. ${profile.relocation}.`);
@@ -15,7 +27,7 @@ export function answerQuestion(question) {
  if(matches(/education|degree|college|study|cgpa|graduat|university/)) answers.push(`${path[1].title}, ${path[1].place}. ${path[1].text}`);
  if(matches(/contact|email|reach|hire|linkedin|github/)) answers.push(`Email: ${profile.email}\nLinkedIn: ${profile.links.linkedin}\nGitHub: ${profile.links.github}`);
  if(answers.length) return answers.join("\n\n");
- if(matches(/^(hi|hello|hey|thanks|thank you)$/)) return `Hi! I can help you explore Varshith's projects, skills, education, experience, and contact information. What would you like to know?`;
+ if(matches(/^(hi|hello|hey|thanks|thank you)\b/)) return `Hi! I can help you explore Varshith's projects, skills, education, experience, and contact information. What would you like to know?`;
  if(matches(/about|who|introduce|yourself|summary/)) return `${profile.fullName} — ${profile.role}. ${profile.intro}`;
  return "That information isn't in Varshith's published profile, so I can't give a verified answer. Try asking about DocuLens, other projects, skills, education, experience, or contact details.";
 }

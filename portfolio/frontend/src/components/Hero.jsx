@@ -25,11 +25,12 @@ export default function Hero() {
     return () => mm.revert();
   }, []);
   return <section className="hero" id="top" ref={root}><div className="wrap">
-    <div className="hero__eyebrow hero-reveal"><span className="status-dot" /> FULL-STACK & AI DEVELOPER <span className="hero__location">VISAKHAPATNAM, INDIA</span></div>
+    <div className="hero__eyebrow hero-reveal"><span className="status-dot" /> {profile.status.toUpperCase()} · {profile.role.toUpperCase()} <span className="hero__location">{profile.location.toUpperCase()}</span></div>
     <div className="hero__grid"><div className="hero__copy">
       <p className="hero__hello hero-reveal">Hi, I'm</p>
-      <h1 className="hero__identity hero-reveal"><span>Gummadi Venkata</span><span className="hero__highlight">Varshith.</span></h1><p className="hero__tagline hero-reveal">Thoughtful code. Useful experiences.</p>
+      <h1 className="hero__identity hero-reveal"><span>Gummadi Venkata</span><span className="hero__highlight">Varshith.</span></h1><p className="hero__tagline hero-reveal">{profile.headline.split(" | ").join(" · ")}</p>
       <p className="hero__intro hero-reveal">{profile.intro}</p>
+      <dl className="hero__facts hero-reveal">{profile.facts.map(f => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
       <div className="hero__actions hero-reveal"><a className="btn btn--gold" href="#work">Explore my work <span aria-hidden="true">&#8599;</span></a><a className="btn btn--resume" href="/resume.html" target="_blank" rel="noopener noreferrer">View Resume <span aria-hidden="true">&#8599;</span></a></div>
     </div><div className="hero__visual hero-reveal" aria-hidden="true"><div className="orbit-art"><div className="orbit orbit--one"/><div className="orbit orbit--two"/><div className="orbit orbit--three"/><div className="orbit-core">V<span>.</span></div><span className="orbit-label orbit-label--top">PYTHON / REACT</span><span className="orbit-label orbit-label--bottom">IDEA &#8594; INTERFACE</span><div className="orbit-spark">&#10035;</div></div></div></div>
     <div className="hero__bottom"><span>WEB DEVELOPMENT <b>+</b> APPLIED AI <b>+</b> USER EXPERIENCE</span><a href="#work">SCROLL TO EXPLORE &#8595;</a></div>
