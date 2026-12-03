@@ -14,7 +14,7 @@ Profile Details:
 - Projects:
   1. DocuLens: Passport and identity document extraction system. React.js, TypeScript, FastAPI, OpenCV, PP-OCRv6, ONNX Runtime, Tesseract fallback, Docker. TD1/TD2/TD3 MRZ parsing with ICAO check-digit validation; 99.7% accuracy on generated passports; 752 unit tests and 23 functional tests passing. OCR runs locally without external AI services. Deployed on AWS. Live: https://doculensapp.duckdns.org | GitHub: https://github.com/varshith125/doculens1
   2. PromptCraft: Full-stack AI prompt manager for creating, organising, searching and reusing AI conversations in a personal workspace. React and Vite frontend, Django REST Framework API, PostgreSQL database. Google or JWT sign-in, streamed AI responses, model comparison across Gemini, Groq and OpenRouter, document/code/image uploads, categories for saved conversations, and a SHA-256 hash-chained audit log for checking chat history integrity. Deployed on AWS. Live: https://promptcraft-varshith.duckdns.org | GitHub: https://github.com/varshith125/promptcraft
-  3. AI-Powered RAG Assistant: n8n RAG workflow, OpenAI embeddings in Supabase PostgreSQL with pgvector, document-grounded answers via the OpenAI API. Live: https://varshith-ragagent.duckdns.org | GitHub: https://github.com/varshith125/Rag-agent
+  3. AI-Powered RAG Assistant: n8n RAG workflow, OpenAI embeddings in Supabase PostgreSQL with pgvector, document-grounded answers via the OpenAI API. Deployed on AWS. Live: https://varshith-ragagent.duckdns.org | GitHub: https://github.com/varshith125/Rag-agent
 - Technical Skills:
   - Languages: Python, JavaScript, TypeScript, Java, SQL
   - Frontend: React.js, Vite, HTML5, CSS3, Tailwind CSS, Axios

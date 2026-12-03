@@ -319,6 +319,14 @@ body { text-rendering: optimizeLegibility; }
 .hero__facts dt { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
 .hero__facts dd { margin: 4px 0 0; font-size: 15px; color: #eef3e4; }
 .project-info > .project-highlight { margin-top: 14px; padding: 10px 14px; border-left: 2px solid var(--accent); background: #22291e; color: #e3eed2; font-size: 13px; line-height: 1.6; }
+/* "Live in production · AWS" badge on deployed projects. */
+.project-info > .project-deploy { display: inline-flex; align-items: center; gap: 9px; margin: 14px 0 0; padding: 6px 12px 6px 10px; border: 1px solid #5d7a3a; border-radius: 999px; background: #1f2a17; color: #dcefb0; font-size: 12px; font-weight: 600; letter-spacing: .4px; line-height: 1.4; }
+.project-deploy b { color: var(--accent); font-weight: 700; letter-spacing: 1px; }
+.project-deploy__dot { width: 8px; height: 8px; border-radius: 50%; background: #8fe36b; box-shadow: 0 0 0 0 #8fe36b88; flex-shrink: 0; }
+@keyframes deploy-pulse { 0% { box-shadow: 0 0 0 0 #8fe36b88; } 70% { box-shadow: 0 0 0 7px #8fe36b00; } 100% { box-shadow: 0 0 0 0 #8fe36b00; } }
+@media (prefers-reduced-motion: no-preference) { .project-deploy__dot { animation: deploy-pulse 2.4s ease-out infinite; } }
+@media (min-width: 1025px) { .project-info > .project-deploy { font-size: var(--fs-label); } }
+
 /* Live demo / GitHub buttons on project cards. */
 .project-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 18px; }
 .project-link { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 16px; border: 1px solid #4b5743; border-radius: 6px; color: #e6eed9; font-size: 14px; font-weight: 600; transition: background .2s, border-color .2s; }

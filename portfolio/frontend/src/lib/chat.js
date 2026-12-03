@@ -8,6 +8,7 @@ export function answerQuestion(question) {
  const answers=[];
  if(matches(/certificat|certified|courses/)) answers.push(path[2].text);
  if(matches(/\bai tools?\b|claude|chatgpt|copilot|cursor|\bllms?\b|ai assisted|prompt engineering/)) return (`He is familiar with modern AI tools: ${skillGroups.find(g => g.id === "aitools").items.join(", ")}. He has also integrated models from Gemini, Groq and OpenRouter (PromptCraft) and the OpenAI API (RAG Assistant) into his own projects.`);
+ if(matches(/\b(aws|deploy|deployed|deployment|production|hosted|hosting|cloud)\b/)) answers.push(`His projects are live in production:\n${projects.filter(p => p.live).map(p => `${p.name}${p.deploy ? ` (${p.deploy})` : ""}: ${p.live}`).join("\n")}`);
  if(matches(/testing|tests|debugging|pytest|vitest/)) answers.push("DocuLens has 752 unit tests and 23 functional tests passing. His testing experience covers unit, functional and regression testing, with pytest and Vitest.");
  // Any skill named in the question, e.g. "Does he know Java?" or "Has he used React?"
  const padded = ` ${q} `;

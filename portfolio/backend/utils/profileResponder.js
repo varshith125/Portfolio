@@ -12,7 +12,7 @@ const profileData = {
   projects: [
     "DocuLens, a passport and identity document extraction system deployed on AWS (React.js, TypeScript, FastAPI, OpenCV, PP-OCRv6, ONNX Runtime, Tesseract, Docker)",
     "PromptCraft, a full-stack AI prompt manager deployed on AWS (React, Vite, Django REST Framework, PostgreSQL, Gemini, Groq, OpenRouter, JWT, AWS)",
-    "AI-Powered RAG Assistant (n8n, OpenAI API, Supabase, PostgreSQL, pgvector)"
+    "AI-Powered RAG Assistant, deployed on AWS (n8n, OpenAI API, Supabase, PostgreSQL, pgvector)"
   ],
   skills: [
     "Languages: Python, JavaScript, TypeScript, Java, SQL",
