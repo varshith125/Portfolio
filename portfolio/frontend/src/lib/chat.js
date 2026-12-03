@@ -7,8 +7,8 @@ export function answerQuestion(question) {
  if (selected.length) return selected.map(p=>`${p.name} — ${p.kind}. ${p.summary}\n\n${p.points.join(". ")}.\n\nBuilt with: ${p.stack.join(", ")}.${p.live ? `\nLive demo: ${p.live}` : ""}${p.repo ? `\nGitHub: ${p.repo}` : ""}`).join("\n\n");
  const answers=[];
  if(matches(/certificat|certified|courses/)) answers.push(path[2].text);
- if(matches(/\bai tools?\b|claude|chatgpt|copilot|cursor|\bllms?\b|ai assisted|prompt engineering/)) return (`He is familiar with modern AI tools: ${skillGroups.find(g => g.id === "aitools").items.join(", ")}. He has also integrated the Gemini API (CryptoPrompt) and the OpenAI API (RAG Assistant) into his own projects.`);
- if(matches(/testing|tests|debugging|pytest|vitest/)) answers.push("DocuLens has 752 unit tests and 23 functional tests passing, and CryptoPrompt's workflows were validated through unit, functional and regression testing. His tools include pytest and Vitest.");
+ if(matches(/\bai tools?\b|claude|chatgpt|copilot|cursor|\bllms?\b|ai assisted|prompt engineering/)) return (`He is familiar with modern AI tools: ${skillGroups.find(g => g.id === "aitools").items.join(", ")}. He has also integrated models from Gemini, Groq and OpenRouter (PromptCraft) and the OpenAI API (RAG Assistant) into his own projects.`);
+ if(matches(/testing|tests|debugging|pytest|vitest/)) answers.push("DocuLens has 752 unit tests and 23 functional tests passing. His testing experience covers unit, functional and regression testing, with pytest and Vitest.");
  // Any skill named in the question, e.g. "Does he know Java?" or "Has he used React?"
  const padded = ` ${q} `;
  const normalise = s => s.toLowerCase().replace(/\([^)]*\)/g, "").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
